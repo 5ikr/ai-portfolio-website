@@ -1,0 +1,107 @@
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer utilities {
+  .clip-text-reveal {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+  }
+
+  .animate-spin-slow {
+    animation: spin-slow 1.8s linear infinite;
+  }
+
+  .animate-pulse-glow {
+    animation: pulse-glow 2.4s ease-in-out infinite;
+  }
+
+  .animate-pulse-dot {
+    animation: pulse-dot 1.2s ease-in-out infinite;
+  }
+
+  .animation-delay-150 {
+    animation-delay: 0.15s;
+  }
+
+  .animation-delay-300 {
+    animation-delay: 0.3s;
+  }
+
+  .animate-ring-spin {
+    animation: ring-spin 12s linear infinite;
+  }
+
+  .animate-ring-spin-reverse {
+    animation: ring-spin-reverse 16s linear infinite;
+  }
+
+  .animate-ring-spin-fast {
+    animation: ring-spin-fast 8s linear infinite;
+  }
+
+  .alt-block {
+    transform-origin: center;
+    animation: alt-pulse 1.6s ease-in-out infinite;
+  }
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ring-spin-reverse {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+@keyframes ring-spin-fast {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes pulse-glow {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(5, 93, 255, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 32px 10px rgba(5, 93, 255, 0.12);
+  }
+}
+
+@keyframes pulse-dot {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes alt-pulse {
+  0% { transform: scale(0.86); opacity: 0.45; }
+  40% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.9); opacity: 0.6; }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-deep-black text-stark-white font-body-md antialiased selection:bg-electric-blue selection:text-stark-white;
+}
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
